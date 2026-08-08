@@ -1,0 +1,24 @@
+{
+  "name": "project-10-secrets-drill",
+  "version": "1.0.0",
+  "description": "Demonstrates secure secrets management in automation routines",
+  "main": "secrets-manager.js",
+  "scripts": {
+    "start": "node secrets-manager.js",
+    "setup": "cp .env.example .env && echo 'Created .env file. Edit it with your secrets.'",
+    "test": "node secrets-manager.js",
+    "validate": "node -e \"require('dotenv').config(); console.log('Secrets loaded:', Object.keys(process.env).filter(k => ['DEPLOY_API_KEY','DATABASE_PASSWORD','SLACK_WEBHOOK','AWS_ACCESS_KEY','AWS_SECRET_KEY'].includes(k)))\""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "keywords": [
+    "loop-engineering",
+    "secrets",
+    "security",
+    "environment-variables",
+    "automation"
+  ],
+  "author": "DELL",
+  "license": "MIT"
+}
